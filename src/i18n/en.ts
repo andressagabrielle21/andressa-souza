@@ -34,6 +34,7 @@ export const en = {
   },
   contact: {
     heading: 'keep in touch',
+    credit: 'by andressa souza',
     emailTooltip: 'mail:',
     whatsappMessage:
       'Hi Andressa! I saw your portfolio and would like to chat.',

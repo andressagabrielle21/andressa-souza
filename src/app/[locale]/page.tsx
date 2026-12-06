@@ -29,7 +29,7 @@ export default async function Page({ params }: PageProps<'/[locale]'>) {
       </script>
       <Header
         locale={locale}
-        dictionary={{ person, sections, languageSwitch, navigation }}
+        dictionary={{ sections, languageSwitch, navigation }}
       />
       <main id="main-content" tabIndex={-1}>
         <Hero person={person} hero={hero} />

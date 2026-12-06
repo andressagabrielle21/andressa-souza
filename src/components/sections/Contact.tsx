@@ -5,6 +5,7 @@ import { getSocialLinks, social, type SocialChannel } from '@/content/social'
 import type { Dictionary } from '@/i18n'
 
 const channels = Object.keys(social) as SocialChannel[]
+const copyright = '© 2026'
 
 export function Contact({ copy }: { copy: Dictionary['contact'] }) {
   const links = getSocialLinks(copy)
@@ -48,6 +49,9 @@ export function Contact({ copy }: { copy: Dictionary['contact'] }) {
         alt=""
         sizes="(min-width: 820px) 352px, 43vw"
       />
+      <footer className="contact-credit">
+        {copy.credit} <strong>{copyright}</strong>
+      </footer>
     </section>
   )
 }

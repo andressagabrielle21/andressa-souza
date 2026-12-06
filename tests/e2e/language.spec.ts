@@ -7,7 +7,7 @@ test.use({ locale: 'en-US' })
 test('switches the content and metadata, keeps the section and remembers the choice', async ({
   page,
   context,
-}) => {
+}, info) => {
   await page.goto('/#projects')
   await expect(page).toHaveURL(/\/en#projects$/)
 
@@ -15,6 +15,10 @@ test('switches the content and metadata, keeps the section and remembers the cho
   await expect(selector).toBeChecked()
   const thumb = selector.locator('.language-switch-thumb')
   await expect(thumb).toHaveCSS('transform', 'none')
+  if (info.project.name === 'Desktop Chrome') {
+    await selector.hover()
+    await expect(selector).toHaveCSS('transform', 'none')
+  }
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
   await expect(page).toHaveTitle(en.metadata.title)
   for (const heading of [

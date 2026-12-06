@@ -11,6 +11,7 @@
   display: grid;
   grid-template-columns: repeat(4, auto);
   gap: clamp(0.625rem, 3vw, 2.5rem);
+  margin-block-start: clamp(0.75rem, 2vh, 1.5rem);
 }
 
 .contact-method {
@@ -20,7 +21,7 @@
 .contact-link {
   display: grid;
   place-items: center;
-  width: clamp(2.75rem, 14vw, 5rem);
+  width: clamp(3.25rem, 15vw, 5.75rem);
   min-width: 44px;
   min-height: 44px;
   aspect-ratio: 1;
@@ -29,14 +30,32 @@
 }
 
 .contact-link svg {
-  width: 75%;
-  height: 75%;
+  width: 78%;
+  height: 78%;
+}
+
+.contact-illustration,
+.contact-credit {
+  grid-area: 3 / 1;
+  align-self: end;
 }
 
 .contact-illustration {
-  align-self: end;
+  justify-self: start;
   inline-size: clamp(9rem, 43vw, 22rem);
   block-size: auto;
+  /* Keep the painted illustration flush by cropping its transparent bottom. */
+  aspect-ratio: 1223 / 1236;
+  object-fit: cover;
+  object-position: top;
+}
+
+.contact-credit {
+  justify-self: end;
+  max-inline-size: 48%;
+  padding-block-end: clamp(0.75rem, 3vh, 2rem);
+  font-size: 0.75rem;
+  text-align: end;
 }
 
 @media (min-width: 48rem) {
@@ -46,11 +65,8 @@
   }
 
   .contact-illustration {
-    max-block-size: 48vh;
-    inline-size: auto;
-    max-inline-size: min(43vw, 22rem);
-    object-fit: contain;
-    object-position: center bottom;
+    justify-self: center;
+    inline-size: min(43vw, 22rem, 47vh);
   }
 }
 
