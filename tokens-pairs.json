@@ -1,0 +1,74 @@
+[
+  {
+    "label": "Texto sobre creme",
+    "foreground": "--color-purple",
+    "background": "--color-cream",
+    "kind": "text"
+  },
+  {
+    "label": "Texto sobre roxo",
+    "foreground": "--color-cream",
+    "background": "--color-purple",
+    "kind": "text"
+  },
+  {
+    "label": "Título grande sobre creme",
+    "foreground": "--color-red",
+    "background": "--color-cream",
+    "kind": "large-text"
+  },
+  {
+    "label": "Texto de destaque sobre creme",
+    "foreground": "--color-red-on-cream",
+    "background": "--color-cream",
+    "kind": "text"
+  },
+  {
+    "label": "Texto do botão vermelho sobre creme",
+    "foreground": "--color-cream",
+    "background": "--color-red-on-cream",
+    "kind": "text"
+  },
+  {
+    "label": "Texto de destaque sobre roxo",
+    "foreground": "--color-red-on-purple",
+    "background": "--color-purple",
+    "kind": "text"
+  },
+  {
+    "label": "Texto do botão vermelho sobre roxo",
+    "foreground": "--color-purple",
+    "background": "--color-red-on-purple",
+    "kind": "text"
+  },
+  {
+    "label": "Ícone ou foco sobre creme",
+    "foreground": "--color-purple",
+    "background": "--color-cream",
+    "kind": "non-text"
+  },
+  {
+    "label": "Ícone ou foco sobre roxo",
+    "foreground": "--color-cream",
+    "background": "--color-purple",
+    "kind": "non-text"
+  },
+  {
+    "label": "Ícone ou destaque vermelho sobre creme",
+    "foreground": "--color-red",
+    "background": "--color-cream",
+    "kind": "non-text"
+  },
+  {
+    "label": "Controle vermelho sobre roxo",
+    "foreground": "--color-red-on-purple",
+    "background": "--color-purple",
+    "kind": "non-text"
+  },
+  {
+    "label": "Ícones de contato sobre creme",
+    "foreground": "--color-red",
+    "background": "--color-cream",
+    "kind": "non-text"
+  }
+]

@@ -1,0 +1,8 @@
+:root {
+  --color-cream: #ffffe1;
+  --color-purple: #5125c9;
+  --color-red: #e74732;
+  --color-red-on-cream: #cd3622;
+  --color-red-on-purple: #f9b5ab;
+  --font-logo: var(--font-body);
+}
