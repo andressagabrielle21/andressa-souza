@@ -112,7 +112,6 @@ body {
   outline-offset: -2px;
 }
 
-.header-brand,
 .desktop-nav a,
 .mobile-menu-button,
 .language-switch,
@@ -126,21 +125,13 @@ body {
   border-radius: 2rem;
 }
 
-.header-brand {
-  margin-inline-end: auto;
-  text-transform: lowercase;
-  justify-content: start;
-  font-size: clamp(0.875rem, 2.5vw, 1.05rem);
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
-
 .desktop-nav {
   display: none;
 }
 
 .language-switch {
   flex: none;
+  margin-inline-start: auto;
   padding: 0;
   background: transparent;
   color: var(--color-cream);
@@ -404,7 +395,6 @@ body {
 
   :is(
     .contact-link,
-    .language-switch,
     .mobile-menu-button,
     .menu-close,
     .project-actions a,
@@ -416,7 +406,6 @@ body {
 
   :is(
     .contact-link,
-    .language-switch,
     .mobile-menu-button,
     .menu-close,
     .project-actions a,
@@ -436,7 +425,6 @@ body {
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   :is(
       .contact-link,
-      .language-switch,
       .mobile-menu-button,
       .menu-close,
       .project-actions a,

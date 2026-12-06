@@ -11,6 +11,9 @@ test.use({ locale: 'pt-BR', reducedMotion: 'reduce' })
 
 async function checkContact(page: Page, copy: typeof pt.contact) {
   const section = page.locator('#contact')
+  const credit = section.locator('footer')
+  await expect(credit).toHaveText(`${copy.credit} © 2026`)
+  await expect(credit.locator('strong')).toHaveText('© 2026')
   const heading = section.getByRole('heading', { name: copy.heading })
   await expect(heading).toBeVisible()
   await expect(heading).toHaveCSS('text-align', 'center')

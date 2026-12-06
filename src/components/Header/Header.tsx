@@ -18,16 +18,13 @@ export function Header({
   dictionary,
 }: {
   locale: Locale
-  dictionary: Pick<
-    Dictionary,
-    'person' | 'sections' | 'navigation' | 'languageSwitch'
-  >
+  dictionary: Pick<Dictionary, 'sections' | 'navigation' | 'languageSwitch'>
 }) {
   const [active, setActive] = useState<Section>('home')
   const [menuOpen, setMenuOpen] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
   const menuTrigger = useRef<HTMLButtonElement>(null)
-  const { person, sections, navigation, languageSwitch } = dictionary
+  const { sections, navigation, languageSwitch } = dictionary
 
   useEffect(() => {
     const targets = sectionIds.flatMap((id) => {
@@ -97,13 +94,9 @@ export function Header({
       </a>
       <header className="site-header">
         <div className="header-bar">
-          <a className="header-brand" href="#home">
-            {person.name}
-          </a>
           <nav className="desktop-nav" aria-label={navigation.label}>
             {links()}
           </nav>
-          <LanguageSwitch locale={locale} labels={languageSwitch} />
           <button
             className="mobile-menu-button"
             ref={menuTrigger}
@@ -116,6 +109,7 @@ export function Header({
             <span aria-hidden="true" className="menu-lines" />
             <span className="sr-only">{navigation.openMenu}</span>
           </button>
+          <LanguageSwitch locale={locale} labels={languageSwitch} />
         </div>
         <dialog
           ref={dialog}

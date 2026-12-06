@@ -21,10 +21,10 @@ export const pt = {
   },
   about: {
     description:
-      'Sou engenheira de software e acredito que boas soluções nascem de boas conversas. Entender de verdade o cliente — o contexto, as dores e os objetivos — é o que me permite entregar um trabalho que realmente faz sentido para ele.',
+      'sou engenheira de software e acredito que boas soluções nascem de boas conversas. Entender de verdade o cliente — o contexto, as dores e os objetivos — é o que me permite entregar um trabalho que realmente faz sentido para ele.',
   },
   navigation: {
-    home: 'Início',
+    home: 'início',
     label: 'Navegação principal',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar',
@@ -32,6 +32,7 @@ export const pt = {
   },
   contact: {
     heading: 'Vamos conversar',
+    credit: 'por andressa souza',
     emailTooltip: 'e-mail:',
     whatsappMessage: 'Olá, Andressa! Vi seu portfólio e gostaria de conversar.',
     emailSubject: 'Contato pelo portfólio',
