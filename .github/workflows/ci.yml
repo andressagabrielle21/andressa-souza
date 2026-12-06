@@ -50,7 +50,7 @@ jobs:
         env:
           # Playwright Chromium cannot open its sandbox on the hosted Linux runner.
           LHCI_CHROME_FLAGS: --no-sandbox
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lighthouse-${{ matrix.profile }}
