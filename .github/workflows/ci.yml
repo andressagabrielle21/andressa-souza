@@ -1,6 +1,8 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
 
 permissions:
   contents: read
@@ -45,6 +47,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: echo "CHROME_PATH=$(node -p "require('playwright').chromium.executablePath()")" >> "$GITHUB_ENV"
       - run: npm run perf
+        env:
+          # Playwright Chromium cannot open its sandbox on the hosted Linux runner.
+          LHCI_CHROME_FLAGS: --no-sandbox
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -123,7 +123,8 @@ for (const path of ['/', '/en']) {
       const frames: Buffer[] = []
       for (const style of [
         '',
-        `${foreground} { color: transparent !important; }`,
+        `${foreground} { -webkit-text-fill-color: transparent !important; }`,
+        `${foreground} { -webkit-text-fill-color: #00ff00 !important; }`,
         hideForeground,
         `${hideForeground} ${layer} { visibility: hidden !important; }`,
       ]) {
@@ -146,19 +147,20 @@ for (const path of ['/', '/en']) {
 
       const result = await page.evaluate(
         async ({ images, selector }) => {
-          const [painted, backdrop, decoration, blank] = await Promise.all(
-            images.map(async (image) => {
-              const bitmap = new Image()
-              bitmap.src = `data:image/png;base64,${image}`
-              await bitmap.decode()
-              const canvas = document.createElement('canvas')
-              canvas.width = bitmap.width
-              canvas.height = bitmap.height
-              const context = canvas.getContext('2d')!
-              context.drawImage(bitmap, 0, 0)
-              return context.getImageData(0, 0, bitmap.width, bitmap.height)
-            }),
-          )
+          const [painted, backdrop, mask, decoration, blank] =
+            await Promise.all(
+              images.map(async (image) => {
+                const bitmap = new Image()
+                bitmap.src = `data:image/png;base64,${image}`
+                await bitmap.decode()
+                const canvas = document.createElement('canvas')
+                canvas.width = bitmap.width
+                canvas.height = bitmap.height
+                const context = canvas.getContext('2d')!
+                context.drawImage(bitmap, 0, 0)
+                return context.getImageData(0, 0, bitmap.width, bitmap.height)
+              }),
+            )
           const linear = Array.from({ length: 256 }, (_, value) => {
             const channel = value / 255
             return channel <= 0.04045
@@ -209,13 +211,15 @@ for (const path of ['/', '/en']) {
               ) {
                 const i = (y * width + x) * 4
                 if (
+                  mask.data[i] !== 0 ||
+                  mask.data[i + 1] !== 255 ||
+                  mask.data[i + 2] !== 0 ||
                   painted.data[i] !== r ||
                   painted.data[i + 1] !== g ||
                   painted.data[i + 2] !== b
                 )
                   continue
                 const surface = luminanceAt(backdrop.data, i)
-                if (surface === ink) continue
                 minimum = Math.min(
                   minimum,
                   (Math.max(surface, ink) + 0.05) /

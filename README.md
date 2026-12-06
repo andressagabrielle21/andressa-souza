@@ -41,6 +41,10 @@ A configuração é validada com Zod em [src/lib/env.ts](src/lib/env.ts). Manten
 
 Antes dos testes de navegador, instale Chromium e WebKit com `npx playwright install chromium webkit`. Execute `npm run build` antes de `npm run test:e2e` e de `npm run perf`. O Lighthouse faz três navegações por rota. O perfil padrão é `mobile`. Defina a variável `LHCI_PROFILE` como `desktop` para medir o outro perfil. Se necessário, aponte `CHROME_PATH` para o executável do Chromium. Os resultados ficam em `.lighthouse-results/`.
 
+O GitHub Actions executa os dois perfis do Lighthouse a cada atualização de refs
+por `git push` e nos eventos de pull request. Os relatórios ficam nos artefatos
+`lighthouse-mobile` e `lighthouse-desktop`.
+
 ## Arquitetura
 
 - [src/app](src/app) reúne layout, página, metadados localizados, imagem Open Graph, sitemap, robots e manifesto. [src/proxy.ts](src/proxy.ts) negocia o idioma, respeita o cookie `lang` e aplica CSP com nonce.

@@ -23,6 +23,9 @@ module.exports = {
       numberOfRuns: 3,
       settings: {
         ...(profile === 'desktop' ? { preset: 'desktop' } : {}),
+        ...(process.env.LHCI_CHROME_FLAGS
+          ? { chromeFlags: process.env.LHCI_CHROME_FLAGS }
+          : {}),
         extraHeaders: { 'Accept-Language': 'pt-BR' },
       },
     },

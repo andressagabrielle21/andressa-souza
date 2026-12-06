@@ -48,12 +48,7 @@ export function HeroMotion({
         <div data-motion-entry>{name}</div>
         <div data-motion-entry>{role}</div>
       </div>
-      <div
-        className="hero-art"
-        data-motion-entry
-        onPointerMove={move}
-        onPointerLeave={reset}
-      >
+      <div className="hero-art" onPointerMove={move} onPointerLeave={reset}>
         {mark}
         <div ref={frame} className="hero-portrait-frame">
           {portrait}

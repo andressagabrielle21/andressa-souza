@@ -385,10 +385,6 @@ body {
     animation-delay: 80ms;
   }
 
-  .hero-art[data-motion-entry] {
-    animation-delay: 160ms;
-  }
-
   .hero-portrait-frame {
     transition: transform var(--motion-quick) var(--motion-ease);
   }
