@@ -1,0 +1,86 @@
+.portfolio-section.contact {
+  justify-items: center;
+  align-content: start;
+  grid-template-rows: auto auto 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  padding-block-end: 0;
+  text-align: center;
+}
+
+.contact-links {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: clamp(0.625rem, 3vw, 2.5rem);
+}
+
+.contact-method {
+  position: relative;
+}
+
+.contact-link {
+  display: grid;
+  place-items: center;
+  width: clamp(2.75rem, 14vw, 5rem);
+  min-width: 44px;
+  min-height: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--color-red);
+}
+
+.contact-link svg {
+  width: 75%;
+  height: 75%;
+}
+
+.contact-illustration {
+  align-self: end;
+  inline-size: clamp(9rem, 43vw, 22rem);
+  block-size: auto;
+}
+
+@media (min-width: 48rem) {
+  .portfolio-section.contact {
+    padding-block-start: clamp(2rem, 8vh, 7rem);
+    gap: clamp(1rem, 5vh, 4rem);
+  }
+
+  .contact-illustration {
+    max-block-size: 48vh;
+    inline-size: auto;
+    max-inline-size: min(43vw, 22rem);
+    object-fit: contain;
+    object-position: center bottom;
+  }
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid var(--color-purple);
+  outline-offset: 4px;
+}
+
+.contact-tooltip {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--page-gutter));
+  padding-block-start: 0.5rem;
+  visibility: hidden;
+}
+
+.contact-tooltip span {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--color-purple);
+  color: var(--color-cream);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-method:hover .contact-tooltip,
+.contact-method:focus-within .contact-tooltip {
+  visibility: visible;
+}
