@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Dictionary } from '@/i18n'
 import type { Locale } from '@/i18n/locales'
 import { LanguageSwitch } from './LanguageSwitch'
@@ -21,10 +21,60 @@ export function Header({
   dictionary: Pick<Dictionary, 'sections' | 'navigation' | 'languageSwitch'>
 }) {
   const [active, setActive] = useState<Section>('home')
-  const [menuOpen, setMenuOpen] = useState(false)
-  const dialog = useRef<HTMLDialogElement>(null)
-  const menuTrigger = useRef<HTMLButtonElement>(null)
+  const [scrolledDown, setScrolledDown] = useState(false)
   const { sections, navigation, languageSwitch } = dictionary
+
+  useEffect(() => {
+    const position = () =>
+      Math.max(
+        0,
+        Math.min(
+          window.scrollY,
+          document.documentElement.scrollHeight - window.innerHeight,
+        ),
+      )
+    let lastY = position()
+    let followingAnchor = Boolean(window.location.hash)
+
+    function followAnchor() {
+      followingAnchor = Boolean(window.location.hash)
+      setScrolledDown(false)
+    }
+
+    function finishScroll() {
+      followingAnchor = false
+    }
+
+    function updateVisibility() {
+      const y = position()
+      const target = document.getElementById(window.location.hash.slice(1))
+      const atAnchor =
+        target &&
+        Math.abs(
+          target.getBoundingClientRect().top -
+            parseFloat(getComputedStyle(target).scrollMarginTop || '0'),
+        ) < 8
+      if (atAnchor) followingAnchor = false
+      if (y <= 12 || atAnchor || followingAnchor) {
+        setScrolledDown(false)
+      } else if (Math.abs(y - lastY) >= 6) {
+        setScrolledDown(y > lastY)
+      } else {
+        return
+      }
+      lastY = y
+    }
+
+    window.addEventListener('scroll', updateVisibility, { passive: true })
+    window.addEventListener('scrollend', finishScroll)
+    window.addEventListener('hashchange', followAnchor)
+    updateVisibility()
+    return () => {
+      window.removeEventListener('scroll', updateVisibility)
+      window.removeEventListener('scrollend', finishScroll)
+      window.removeEventListener('hashchange', followAnchor)
+    }
+  }, [])
 
   useEffect(() => {
     const targets = sectionIds.flatMap((id) => {
@@ -48,39 +98,18 @@ export function Header({
     }
     observe()
     window.addEventListener('resize', observe)
-    const desktop = window.matchMedia('(min-width: 48rem)')
-    function closeOnDesktop() {
-      if (desktop.matches && dialog.current?.open) dialog.current.close()
-    }
-    desktop.addEventListener('change', closeOnDesktop)
     return () => {
       observer.disconnect()
       window.removeEventListener('resize', observe)
-      desktop.removeEventListener('change', closeOnDesktop)
     }
   }, [])
 
-  function openMenu() {
-    if (!dialog.current) return
-    dialog.current.returnValue = ''
-    dialog.current.showModal()
-    setMenuOpen(true)
-  }
-
-  function chooseSection(id: Section) {
-    dialog.current?.close('section')
-    requestAnimationFrame(() =>
-      document.getElementById(id)?.focus({ preventScroll: true }),
-    )
-  }
-
-  function links(inMenu = false) {
+  function links() {
     return sectionIds.map((id) => (
       <a
         key={id}
         href={`#${id}`}
         aria-current={active === id ? 'location' : undefined}
-        onClick={inMenu ? () => chooseSection(id) : undefined}
       >
         {id === 'home' ? navigation.home : sections[id]}
       </a>
@@ -92,48 +121,16 @@ export function Header({
       <a className="skip-link" href="#main-content">
         {navigation.skip}
       </a>
-      <header className="site-header">
+      <header
+        className="site-header"
+        data-retracted={scrolledDown || undefined}
+      >
         <div className="header-bar">
           <nav className="desktop-nav" aria-label={navigation.label}>
             {links()}
           </nav>
-          <button
-            className="mobile-menu-button"
-            ref={menuTrigger}
-            type="button"
-            aria-controls="mobile-menu"
-            aria-expanded={menuOpen}
-            aria-haspopup="dialog"
-            onClick={openMenu}
-          >
-            <span aria-hidden="true" className="menu-lines" />
-            <span className="sr-only">{navigation.openMenu}</span>
-          </button>
           <LanguageSwitch locale={locale} labels={languageSwitch} />
         </div>
-        <dialog
-          ref={dialog}
-          id="mobile-menu"
-          className="mobile-menu"
-          aria-labelledby="mobile-menu-title"
-          onClose={() => {
-            setMenuOpen(false)
-            if (dialog.current?.returnValue !== 'section')
-              menuTrigger.current?.focus()
-          }}
-        >
-          <div className="menu-heading">
-            <h2 id="mobile-menu-title">{navigation.label}</h2>
-            <button
-              type="button"
-              className="menu-close"
-              onClick={() => dialog.current?.close()}
-            >
-              {navigation.closeMenu}
-            </button>
-          </div>
-          <nav aria-labelledby="mobile-menu-title">{links(true)}</nav>
-        </dialog>
       </header>
     </>
   )

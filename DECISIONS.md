@@ -22,4 +22,4 @@
 - O Hero usa animação CSS e eventos de ponteiro. O About usa CSS e IntersectionObserver. O carrossel carrega LazyMotion e domAnimation sob demanda. O seletor de idioma usa uma transição CSS para mover o indicador.
 - A faixa decorativa permanece na parte inferior da tela e percorre a frase completa em um loop CSS horizontal independente da rolagem. Por solicitação posterior ao SPEC, a faixa continua em movimento com a preferência de movimento reduzido, usando metade da velocidade.
 - O Lighthouse CI compara a mediana de três navegações por rota e perfil para notas e métricas. Os limites de bytes se aplicam a cada navegação. O JavaScript é medido compactando em gzip os arquivos do build.
-- A partir de 768 px, a auditoria axe aciona pelo DOM o mesmo botão de menu usado no mobile para verificar também o diálogo aberto nessas larguras.
+- A barra móvel exibe somente o seletor de idioma, por solicitação posterior ao SPEC. Os links das seções aparecem a partir de 768 px. A auditoria axe verifica a barra renderizada nas cinco larguras.

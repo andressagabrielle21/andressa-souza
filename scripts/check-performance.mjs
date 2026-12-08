@@ -51,7 +51,7 @@ for (const pathname of ['/', '/en']) {
     const heroImages = requests.filter(
       ({ resourceType, url }) =>
         resourceType === 'Image' &&
-        /(?:portrait\.[\w.-]+\.webp|hero-(?:emblem|logo)\.[\w.-]+\.png)$/i.test(
+        /(?:portrait-yellow|hero-(?:emblem|logo))\.[\w.-]+\.png$/i.test(
           new URL(url).searchParams.get('url') ?? new URL(url).pathname,
         ),
     )

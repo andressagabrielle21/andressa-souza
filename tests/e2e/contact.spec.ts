@@ -18,12 +18,17 @@ async function checkContact(page: Page, copy: typeof pt.contact) {
   await expect(heading).toBeVisible()
   await expect(heading).toHaveCSS('text-align', 'center')
   const illustration = section.locator('.contact-illustration')
-  await illustration.scrollIntoViewIfNeeded()
-  await expect
-    .poll(() =>
-      illustration.evaluate((image: HTMLImageElement) => image.naturalWidth),
-    )
-    .toBeGreaterThan(0)
+  if (page.viewportSize()!.width < 768) {
+    await expect(illustration).toBeHidden()
+    await expect(credit).toHaveCSS('text-align', 'center')
+  } else {
+    await illustration.scrollIntoViewIfNeeded()
+    await expect
+      .poll(() =>
+        illustration.evaluate((image: HTMLImageElement) => image.naturalWidth),
+      )
+      .toBeGreaterThan(0)
+  }
   const links = section.getByRole('link')
   await expect(links).toHaveCount(4)
   await expect(section.locator('svg')).toHaveCount(4)

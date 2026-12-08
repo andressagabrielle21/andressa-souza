@@ -18,18 +18,16 @@ export const en = {
     contact: 'contact',
   },
   hero: {
-    role: 'software engineer.',
+    role: 'software engineer',
     portraitAlt: 'Portrait of Andressa Souza',
   },
   about: {
     description:
-      "I'm a software engineer, and I believe great solutions start with great conversations. Truly understanding the client — their context, pain points and goals — is what lets me deliver work that actually makes sense for them.",
+      "i'm a software engineer, and i believe great solutions start with great conversations. Truly understanding the client — their context, pain points and goals — is what lets me deliver work that actually makes sense for them.",
   },
   navigation: {
     home: 'home',
     label: 'Main navigation',
-    openMenu: 'Open menu',
-    closeMenu: 'Close',
     skip: 'Skip to content',
   },
   contact: {

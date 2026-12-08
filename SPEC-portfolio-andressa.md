@@ -108,7 +108,7 @@ middleware.ts                          # detecção de idioma + headers
 - Texto curto e simples, em primeira pessoa, destacando que **a conexão com o cliente é parte essencial para entregar soluções melhores**. **Sem link para currículo externo.**
 - Sugestão de copy (ajustável pela Andressa):
   - **PT:** *"Sou engenheira de software e acredito que boas soluções nascem de boas conversas. Entender de verdade o cliente — o contexto, as dores e os objetivos — é o que me permite entregar um trabalho que realmente faz sentido para ele."*
-  - **EN:** *"I'm a software engineer, and I believe great solutions start with great conversations. Truly understanding the client — their context, pain points and goals — is what lets me deliver work that actually makes sense for them."*
+  - **EN:** *"i'm a software engineer, and I believe great solutions start with great conversations. Truly understanding the client — their context, pain points and goals — is what lets me deliver work that actually makes sense for them."*
 - Animação: revelar texto por linha/palavra ao entrar na viewport (`whileInView`, `once: true`, `viewport.amount ≈ 0.4`).
 
 ### 4.6 Projects (FR-PROJ)
