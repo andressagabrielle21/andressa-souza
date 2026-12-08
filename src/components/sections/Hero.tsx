@@ -2,7 +2,7 @@ import { ServerImage } from '@/components/ServerImage'
 import type { Dictionary } from '@/i18n'
 import emblem from '@/assets/images/hero-emblem.png'
 import logo from '@/assets/images/hero-logo.png'
-import portrait from '@/assets/images/portrait.webp'
+import portrait from '@/assets/images/portrait-yellow.png'
 import { HeroMotion } from './HeroMotion'
 
 export function Hero({ person, hero }: Pick<Dictionary, 'person' | 'hero'>) {
@@ -40,8 +40,6 @@ export function Hero({ person, hero }: Pick<Dictionary, 'person' | 'hero'>) {
           className="hero-portrait"
           src={portrait}
           alt={hero.portraitAlt}
-          width={400}
-          height={400}
           sizes="(min-width: 768px) 128px, 88px"
           preload
           loading="eager"

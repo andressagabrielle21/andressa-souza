@@ -58,6 +58,27 @@
   text-align: end;
 }
 
+@media (width < 48rem) {
+  .portfolio-section.contact {
+    min-block-size: auto;
+    grid-template-rows: auto;
+    gap: 150px;
+    padding-block: 2.5rem 1.5rem;
+  }
+
+  .contact-illustration {
+    display: none;
+  }
+
+  .contact-credit {
+    grid-area: auto;
+    justify-self: center;
+    max-inline-size: none;
+    padding-block-end: 0;
+    text-align: center;
+  }
+}
+
 @media (min-width: 48rem) {
   .portfolio-section.contact {
     padding-block-start: clamp(2rem, 8vh, 7rem);

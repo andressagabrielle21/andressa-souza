@@ -2,17 +2,27 @@ import type { CSSProperties } from 'react'
 import type { Variants } from 'framer-motion'
 
 export const duration = {
-  quick: 0.15,
-  entrance: 0.28,
-  deliberate: 0.42,
+  quick: 0.28,
+  entrance: 0.5,
+  deliberate: 0.68,
 } as const
 
-export const easing = [0.22, 1, 0.36, 1] as const
+export const easing = [0.4, 0, 0.2, 1] as const
+export const motionEase = `cubic-bezier(${easing.join(', ')})`
+export const homeIntro = {
+  hold: 340,
+  travel: 780,
+  name: 620,
+  role: 680,
+  fallback: 3800,
+} as const
 
 export const motionStyles = {
   '--motion-quick': `${duration.quick}s`,
   '--motion-entrance': `${duration.entrance}s`,
-  '--motion-ease': `cubic-bezier(${easing.join(', ')})`,
+  '--motion-ease': motionEase,
+  '--intro-name': `${homeIntro.name}ms`,
+  '--intro-role': `${homeIntro.role}ms`,
 } as CSSProperties
 
 export const fadeUp = {

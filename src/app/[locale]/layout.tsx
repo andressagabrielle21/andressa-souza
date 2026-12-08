@@ -65,6 +65,7 @@ export default async function RootLayout({
 
   return (
     <html
+      suppressHydrationWarning
       lang={localeDetails[locale].language}
       className={`${leagueGothic.variable} ${poppins.variable}`}
     >

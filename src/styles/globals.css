@@ -57,7 +57,7 @@ body {
   font-size: clamp(3rem, 10vw, 12rem);
   line-height: 1.15;
   white-space: nowrap;
-  animation: background-marquee 36s linear infinite;
+  animation: background-marquee 48s linear infinite;
 }
 
 .background-scroll-text span {
@@ -95,6 +95,17 @@ body {
     0.625rem;
 }
 
+.site-header[data-retracted]:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header {
+    transition: transform var(--motion-quick) var(--motion-ease);
+  }
+}
+
 .header-bar {
   max-width: 66rem;
   margin-inline: auto;
@@ -113,10 +124,7 @@ body {
 }
 
 .desktop-nav a,
-.mobile-menu-button,
-.language-switch,
-.menu-close,
-.mobile-menu nav a {
+.language-switch {
   min-height: 44px;
   min-width: 44px;
   display: inline-flex;
@@ -171,65 +179,6 @@ body {
   opacity: 0;
 }
 
-.mobile-menu-button {
-  flex: none;
-}
-
-.menu-lines {
-  display: block;
-  width: 1.125rem;
-  height: 0.75rem;
-  border-block: 2px solid currentColor;
-  background: linear-gradient(currentColor, currentColor) center / 100% 2px
-    no-repeat;
-}
-
-.mobile-menu {
-  width: min(calc(100% - 2rem), 24rem);
-  max-block-size: calc(100svh - 2rem);
-  margin: auto;
-  overflow: auto;
-  padding: 1.25rem;
-  border: 2px solid var(--color-purple);
-  border-radius: 1.5rem;
-  background: var(--color-cream);
-  color: var(--color-purple);
-}
-
-.mobile-menu::backdrop {
-  background: color-mix(in srgb, var(--color-purple) 65%, transparent);
-}
-
-.menu-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-block-end: 1rem;
-  font-weight: 700;
-}
-
-.menu-close {
-  padding-inline: 0.625rem;
-}
-
-.mobile-menu nav {
-  display: grid;
-  gap: 0.375rem;
-}
-
-.mobile-menu nav a {
-  justify-content: start;
-  padding-inline: 0.875rem;
-}
-
-.mobile-menu a[aria-current='location'] {
-  background: var(--color-purple);
-  color: var(--color-cream);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
 .portfolio-section {
   min-block-size: 100svh;
   max-inline-size: 100rem;
@@ -282,6 +231,55 @@ body {
   font-size: clamp(1rem, 2.2vw, 1.625rem);
 }
 
+.hero-name::after {
+  content: '';
+  display: inline-block;
+  inline-size: 0.105em;
+  block-size: 0.95em;
+  margin-inline-start: 0.24em;
+  vertical-align: -0.1em;
+  background-color: currentColor;
+}
+
+@media (width < 48rem) {
+  .hero {
+    align-content: center;
+    gap: clamp(7rem, 5vw, 2rem);
+    padding-block-start: clamp(1.25rem, 4svh, 2rem);
+  }
+
+  .hero-copy {
+    inline-size: fit-content;
+    justify-self: center;
+  }
+
+  .hero-name {
+    font-size: clamp(1.75rem, 8vw, 3.5rem);
+  }
+
+  .hero-role {
+    font-size: clamp(1.125rem, 4.8vw, 1.625rem);
+  }
+}
+
+.portrait-in-flight {
+  position: fixed;
+  z-index: 10;
+  inset: 0 auto auto 0;
+  max-inline-size: none;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid var(--color-cream);
+  border-radius: 50%;
+  pointer-events: none;
+  transform-origin: top left;
+}
+
+[data-portrait-in-flight] {
+  opacity: 0;
+}
+
 .hero-art {
   position: relative;
   inline-size: min(80%, 24rem);
@@ -292,6 +290,16 @@ body {
 .hero-mark {
   width: 100%;
   height: auto;
+}
+
+.hero-logo-slot,
+.hero-logo-frame {
+  aspect-ratio: 1;
+}
+
+.hero-logo-frame {
+  isolation: isolate;
+  background-color: var(--color-cream);
 }
 
 .hero-emblem,
@@ -373,7 +381,7 @@ body {
   }
 
   .hero-copy [data-motion-entry] + [data-motion-entry] {
-    animation-delay: 80ms;
+    animation-delay: 120ms;
   }
 
   .hero-portrait-frame {
@@ -395,8 +403,6 @@ body {
 
   :is(
     .contact-link,
-    .mobile-menu-button,
-    .menu-close,
     .project-actions a,
     .project-arrows button,
     .projects-all
@@ -406,8 +412,6 @@ body {
 
   :is(
     .contact-link,
-    .mobile-menu-button,
-    .menu-close,
     .project-actions a,
     .project-arrows button,
     .projects-all
@@ -425,8 +429,6 @@ body {
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   :is(
       .contact-link,
-      .mobile-menu-button,
-      .menu-close,
       .project-actions a,
       .project-arrows button,
       .projects-all
@@ -441,6 +443,7 @@ body {
     min-block-size: 0;
     align-content: safe center;
     overflow-y: auto;
+    scroll-behavior: inherit;
   }
 
   .portfolio-section.projects {
@@ -463,12 +466,8 @@ body {
   }
   .desktop-nav a[aria-current='location'] {
     color: var(--color-red-on-purple);
-    text-decoration: underline;
+    text-decoration: line-through;
     text-underline-offset: 0.25em;
-  }
-
-  .mobile-menu-button {
-    display: none;
   }
 
   .hero,
@@ -490,9 +489,80 @@ body {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name::after {
+    animation: hero-caret 1.15s step-end infinite;
+  }
+
+  html[data-home-intro='reveal'] .hero-name::after {
+    animation: hero-caret 1.15s step-end var(--intro-name) infinite backwards;
+  }
+
+  html:is([data-home-intro='center'], [data-home-intro='flight'])
+    :is(
+      .site-header,
+      .background-scroll,
+      .hero-copy,
+      .hero-portrait-frame,
+      main > section:not(.hero)
+    ) {
+    visibility: hidden;
+  }
+
+  html[data-home-intro='center'] .hero-logo-frame {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    inline-size: min(70vw, 55vh, 24rem);
+    transform: translate(-50%, -50%);
+  }
+
+  html[data-home-intro='reveal']
+    :is(.header-bar, .hero-emblem, .hero-portrait-frame) {
+    animation: home-intro-fade var(--motion-entrance) var(--motion-ease) both;
+  }
+
+  html[data-home-intro='reveal'] .hero-copy [data-motion-entry] {
+    inline-size: fit-content;
+    animation: home-intro-type var(--intro-name) steps(14, end) both;
+  }
+
+  html[data-home-intro='reveal']
+    .hero-copy
+    [data-motion-entry]
+    + [data-motion-entry] {
+    animation: home-intro-type var(--intro-role) steps(17, end)
+      var(--intro-name) both;
+  }
+}
+
+@keyframes hero-caret {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes home-intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes home-intro-type {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .background-scroll-text {
-    animation-duration: 72s;
+    animation-duration: 96s;
   }
   html {
     scroll-behavior: auto;

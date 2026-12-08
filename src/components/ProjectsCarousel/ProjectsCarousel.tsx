@@ -26,6 +26,7 @@ export default function ProjectsCarousel({
     align: 'center',
     loop: projects.length > 1,
     containScroll: false,
+    duration: 36,
     inViewThreshold: 0.5,
     breakpoints: {
       '(prefers-reduced-motion: reduce)': { duration: 0 },

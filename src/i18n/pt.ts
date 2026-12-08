@@ -26,8 +26,6 @@ export const pt = {
   navigation: {
     home: 'início',
     label: 'Navegação principal',
-    openMenu: 'Abrir menu',
-    closeMenu: 'Fechar',
     skip: 'Ir para o conteúdo',
   },
   contact: {

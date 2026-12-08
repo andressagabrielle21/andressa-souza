@@ -13,6 +13,18 @@ const viewports = [
   [1920, 1080],
 ] as const
 
+test('the header retracts on downward scroll and returns on upward scroll', async ({
+  page,
+}) => {
+  await page.goto('/', { waitUntil: 'networkidle' })
+  const header = page.locator('.site-header')
+  await expect(header).toBeInViewport({ ratio: 1 })
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }))
+  await expect(header).not.toBeInViewport()
+  await page.evaluate(() => window.scrollBy({ top: -48, behavior: 'instant' }))
+  await expect(header).toBeInViewport({ ratio: 1 })
+})
+
 for (const [width, height] of viewports) {
   test(`layout fits ${width} × ${height}`, async ({ page }, info) => {
     test.skip(info.project.name !== 'Desktop Chrome')
@@ -43,9 +55,21 @@ for (const [width, height] of viewports) {
     const icon = (await emblem.boundingBox())!
     const title = (await page.locator('#home-heading').boundingBox())!
     expect(icon.x + icon.width).toBeLessThan(title.x)
+    if (width < 768) {
+      const header = (await page.locator('.site-header').boundingBox())!
+      expect(title.y - header.y - header.height).toBeLessThan(40)
+      expect(icon.y).toBeLessThan(title.y + title.height)
+      await expect(page.locator('#contact .contact-illustration')).toBeHidden()
+      const credit = (await page.locator('.contact-credit').boundingBox())!
+      expect(credit.x + credit.width / 2).toBeCloseTo(width / 2, 0)
+      await expect(page.locator('header a:visible')).toHaveCount(0)
+      await expect(page.locator('header button:visible')).toHaveCount(1)
+      await expect(page.locator('header').getByRole('switch')).toBeVisible()
+    }
     expect(dimensions.heights).toHaveLength(4)
-    for (const actual of dimensions.heights) {
+    for (const [index, actual] of dimensions.heights.entries()) {
       if (width >= 768) expect(actual).toBeCloseTo(height, 1)
+      else if (index === 3) expect(actual).toBeLessThan(height)
       else expect(actual).toBeGreaterThanOrEqual(height)
     }
     if (width >= 768) {
@@ -73,9 +97,7 @@ for (const [path, dictionary] of [
   ['/en', en],
 ] as const) {
   for (const [width, height] of viewports) {
-    test(`axe ${path} at ${width} × ${height} with the menu closed and open`, async ({
-      page,
-    }, info) => {
+    test(`axe ${path} at ${width} × ${height}`, async ({ page }, info) => {
       test.skip(info.project.name !== 'Desktop Chrome')
       await page.setViewportSize({ width, height })
       await page.goto(`${path}#projects`)
@@ -84,18 +106,6 @@ for (const [path, dictionary] of [
       })
       await page.locator('#projects-heading').scrollIntoViewIfNeeded()
       await expect(carousel.getByRole('heading').first()).toBeVisible()
-      expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-
-      const trigger = page.locator('.mobile-menu-button')
-      if (width < 768) {
-        await trigger.click()
-      } else {
-        // Exercise the same mobile dialog above its display breakpoint.
-        await trigger.evaluate((button: HTMLButtonElement) => button.click())
-      }
-      await expect(
-        page.getByRole('dialog', { name: dictionary.navigation.label }),
-      ).toBeVisible()
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
     })
   }
@@ -130,29 +140,7 @@ for (const [path, dictionary] of [
       return
     }
 
-    const trigger = page.getByRole('button', {
-      name: dictionary.navigation.openMenu,
-    })
-    await trigger.click()
-    const dialog = page.getByRole('dialog', {
-      name: dictionary.navigation.label,
-    })
-    await expect(dialog).toBeVisible()
-    expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
-    await page.keyboard.press('Escape')
-    await expect(dialog).not.toBeVisible()
-    await expect(trigger).toBeFocused()
-
-    await trigger.click()
-    await dialog
-      .getByRole('link', { name: dictionary.sections.projects })
-      .click()
-    await expect(dialog).not.toBeVisible()
-    await expect(page).toHaveURL(/#projects$/)
-    await expect(page.locator('#projects')).toBeFocused()
-    await trigger.click()
-    await expect(
-      dialog.getByRole('link', { name: dictionary.sections.projects }),
-    ).toHaveAttribute('aria-current', 'location')
+    await expect(page.locator('header').getByRole('switch')).toBeVisible()
+    await expect(page.locator('header').getByRole('navigation')).toHaveCount(0)
   })
 }

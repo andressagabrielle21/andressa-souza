@@ -7,7 +7,7 @@ export function AboutReveal({ description }: { description: string }) {
   const reduce = usePrefersReducedMotion()
   const paragraph = useRef<HTMLParagraphElement>(null)
   const words = description.split(' ')
-  const step = Math.min(0.013, 0.3 / Math.max(1, words.length - 1))
+  const step = Math.min(0.019, 0.45 / Math.max(1, words.length - 1))
 
   useEffect(() => {
     const element = paragraph.current

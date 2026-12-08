@@ -1,6 +1,6 @@
 import { ServerImage } from '@/components/ServerImage'
 import type { Dictionary } from '@/i18n'
-import portrait from '@/assets/images/portrait.webp'
+import portrait from '@/assets/images/portrait-yellow.png'
 import { AboutReveal } from './AboutReveal'
 
 export function About({
@@ -23,8 +23,6 @@ export function About({
         <ServerImage
           src={portrait}
           alt=""
-          width={400}
-          height={400}
           sizes="(min-width: 768px) 400px, 57vw"
           className="about-portrait"
         />

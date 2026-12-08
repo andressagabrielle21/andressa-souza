@@ -97,7 +97,7 @@ test.describe('with reduced motion', () => {
     page,
   }) => {
     await page.goto('/')
-    await expect(page.locator(text)).toHaveCSS('animation-duration', '72s')
+    await expect(page.locator(text)).toHaveCSS('animation-duration', '96s')
     await expect(page.locator(text)).toHaveCSS(
       'animation-iteration-count',
       'infinite',
@@ -112,6 +112,7 @@ for (const path of ['/', '/en']) {
   }, info) => {
     test.setTimeout(90_000)
     await page.goto(path)
+    await expect(page.locator('html[data-home-intro]')).toHaveCount(0)
     await page.evaluate(() => document.fonts.ready)
     const foreground = 'main :is(h1, h2, p):not(.project-card *, .sr-only)'
     const hideForeground =
